@@ -1,26 +1,28 @@
 # quote
 
-Token templating for Vertex procedural macros. Build `macros.TokenStream` values directly from Vertex syntax templates with `#var` interpolation, `#(...)*` repetitions, and span control.
+Token templating for [Vertex](https://github.com/vertex-language/vertex) procedural macros, building `macros.TokenStream` values directly from Vertex syntax templates with `#var` interpolation, `#(...)*` repetitions, and span control.
 
 ## Installation
+
+Install [Vertex](https://github.com/vertex-language/vertex) if you haven't yet:
+
+```bash
+# Linux and macOS
+curl -fsSL https://vertex-language.github.io/install.sh | sh
+```
+
+```powershell
+# Windows (PowerShell)
+irm https://vertex-language.github.io/install.ps1 | iex
+```
+
+Then add `quote` to your macro module:
 
 ```bash
 vertex add quote
 ```
 
-Or add `quote` to your macro module's `vs.mod`:
-
-```pkl
-deps {
-    quote = "*"
-}
-```
-
-## Examples
-
-### Generating Methods with Interpolation
-
-`#name` substitutes any value implementing `macros.ToTokens`, preserving line breaks from the template:
+## Usage
 
 ```vertex
 import { TokenStream, Ident } from "macros"
@@ -32,6 +34,14 @@ func getter(name: &Ident, ty: &TokenStream) -> TokenStream {
             &self.#name
         }
     }
+}
+```
+
+Or add `quote` manually in `vs.mod`:
+
+```pkl
+deps {
+    quote = "*"
 }
 ```
 
@@ -70,11 +80,11 @@ func assertCopy(span: Span, ty: &TokenStream) -> TokenStream {
 }
 ```
 
-## Exports
+## Testing
 
-- `quote { ... }` — expands a token template into a `macros.TokenStream` at the call site.
-- `quoteSpanned(span => ...)` — expands a token template with every emitted token tagged at `span`.
-- `formatIdent("...", args...)` — creates a `macros.Ident` from a format string at the call site.
+```bash
+vertex test
+```
 
 ## License
 
