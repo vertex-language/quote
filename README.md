@@ -4,16 +4,16 @@ Token templating for Vertex procedural macros. Build `macros.TokenStream` values
 
 ## Installation
 
-Add `quote` to your macro module's `vs.mod`:
-
-```text
-require quote git https://github.com/vertex-language/quote
+```bash
+vertex add quote
 ```
 
-Or with the CLI:
+Or add `quote` to your macro module's `vs.mod`:
 
-```bash
-vertex add quote --git https://github.com/vertex-language/quote
+```pkl
+deps {
+    quote = "*"
+}
 ```
 
 ## Examples
