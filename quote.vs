@@ -82,9 +82,10 @@ func expand(template: &[TokenTree], span: Option<String>) -> TokenStream {
 
 /// `text` as tokens, with `quote`'s own variables hidden from the caller's.
 func hygienic(text: &string) -> TokenStream {
-    let tokens: TokenStream = match text.parse() {
-        Ok(t) => t
-        Err(e) => panic("quote made tokens it can't read back ({}): {}", e, text)
+    let tokens: TokenStream = try {
+        text.parse()?
+    } except e {
+        panic("quote made tokens it can't read back ({}): {}", e, text)
     }
     hide(tokens)
 }
